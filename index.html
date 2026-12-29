@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoTrace · Site plan review</title>
+<meta name="description" content="Inspect a small site on a projected grid, catch geometry errors, and exchange GeoJSON and DXF files in your browser.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/proj4.js"></script><script defer src="src/geo.js"></script>
+<script defer src="src/dxf.js"></script><script defer src="src/sample.js"></script>
+<script defer src="src/terrain.js"></script><script defer src="src/view.js"></script>
+<script defer src="src/words.js"></script><script defer src="src/app.js"></script></head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="assets/mark.svg" width="36" height="36" alt="">GeoTrace</a>
+  <span class="sub" data-i="subtitle"></span>
+  <nav aria-label="Actions">
+    <a class="icon" id="source" href="https://github.com/samuelnnorto-crypto/geotrace-gis" rel="noopener" target="_blank" data-icon="code" aria-label="GitHub"></a>
+    <button id="lang" aria-label="Change language">中文</button>
+    <button class="icon" data-icon="help" id="guide" data-title="help"></button>
+    <span class="sep"></span>
+    <button class="outline" id="import" data-icon="up"><span data-i="import"></span></button>
+    <button class="solid" id="export" data-icon="down"><span data-i="export"></span></button>
+  </nav>
+</header>
+<main>
+  <aside>
+    <section class="site">
+      <div class="fileline"><span class="badge" id="origin"></span><button id="reset" data-title="reset" class="icon" data-icon="reset"></button></div>
+      <h1 id="project">Alder Bend</h1>
+      <div class="description" id="summary"></div>
+    </section>
+    <div class="tabs" role="group" aria-label="View">
+      <button id="browse" data-icon="stack" aria-pressed="true"><span data-i="features"></span></button>
+      <button id="review" data-icon="check" aria-pressed="false"><span data-i="checks"></span><b id="issueCount"></b></button>
+    </div>
+    <div id="items"></div>
+    <div id="action"></div>
+  </aside>
+  <section class="map">
+    <canvas tabindex="0" id="scene" data-title="instructions"></canvas>
+    <div class="mapmodes">
+      <button id="base" data-icon="map" aria-pressed="true"><span data-i="terrain"></span></button>
+      <button id="grid" data-icon="grid" aria-pressed="false"><span data-i="grid"></span></button>
+    </div>
+    <div class="navmap">
+      <span class="north" aria-hidden="true">N<svg viewBox="0 0 30 32"><path d="M15 0 28 31 15 24Z" fill="#f7ffec" stroke="#113f34"/><path d="M15 0 2 31 15 24Z" fill="#113f34"/></svg></span>
+      <div><button class="icon" id="plus" data-title="plus" data-icon="plus"></button><button class="icon" id="minus" data-title="minus" data-icon="minus"></button></div>
+      <div><button class="icon" id="fit" data-title="fit" data-icon="fit"></button></div>
+      <div><button class="icon" id="labels" aria-pressed="true" data-title="labels" data-icon="tag"></button></div>
+    </div>
+    <div id="detail"></div>
+    <div class="mapstatus"><span id="scale"></span><span id="coords"></span><span id="epsg"></span></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<dialog id="panel"><div class="modalHead"><h2></h2><button class="icon" id="close" data-title="close" data-icon="x"></button></div><div class="content"></div></dialog>
+<noscript>Enable JavaScript to review geometry locally.</noscript>
+</body></html>
